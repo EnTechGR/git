@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ![Logo](github-mark-white.png)https://platform.zone01.gr/git/mkouvara/git
 
 ## Setting Up Git
@@ -379,3 +380,6 @@ Difference Between Merging and Rebasing:
 ```
 <git pull ../hello.git master>
 ```
+=======
+This is the Hello World example from the git project.
+>>>>>>> d99ce43 (README)
