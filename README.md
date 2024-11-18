@@ -1,3 +1,5 @@
+![Logo](github-mark-white.png)https://platform.zone01.gr/git/mkouvara/git
+
 ## Setting Up Git
 - Install Git on your local machine by following the instructions for your operating system on the official Git website.
 - Configure Git with your username and email address.
@@ -7,7 +9,7 @@
 ```
 
 ## Git commits to commit
-- Within the work directory, establish a subdirectory named hello. Inside this directory, generate a file titled hello.sh and input the following content:
+- Within the *work* directory, establish a subdirectory named hello. Inside this directory, generate a file titled hello.sh and input the following content:
 echo "Hello, World"
 ```
 <mkdir work/hello>
@@ -123,34 +125,34 @@ echo "Hello, $name"
 ```
 <git tag>
 ```
-### Changed your mind?
-## Reverting Changes
+## Changed your mind?
+### Reverting Changes
 - Modify the latest version of the file with unwanted comments, then revert it back to its original state before staging using a Git command.
 ```
 <git restore hello.sh>
 ```
-## Staging and Cleaning
+### Staging and Cleaning
 - Introduce unwanted changes to the file, stage them, then clean the staging area to discard the changes.
 ```
 <git add hello.sh>
 <git restore --staged hello.sh>
 <git restore hello.sh>
 ```
-## Committing and Reverting
+### Committing and Reverting
 - Add the following unwanted changes again, stage the file, commit the changes, then revert them back to their original state.
 ```
 <git add hello.sh>
 <git commit -m "unwanted but committed change">
-<git revert HEAD>
+<git revert HEAD> or <git restore --source=<commit> <file>>
 ```
-## Tagging and Removing Commits
-- Tag the latest commit with oops, then remove commits made after the v1 version. Ensure that the HEAD points to v1.
+### Tagging and Removing Commits
+- Tag the latest commit with **oops**, then remove commits made after the v1 version. Ensure that the HEAD points to v1.
 ```
 <git tag oops>
 <git reset --hard v1>
 <git show HEAD> or <git log>
 ```
-## Displaying Logs with Deleted Commits:
+### Displaying Logs with Deleted Commits:
 - Show the logs with the deleted commits displayed, particularly focusing on the commit tagged oops.
 ```
 <git reflog>
@@ -158,15 +160,14 @@ echo "Hello, $name"
 <git log --all --graph --decorate --reflog>
 <git fsck --full --unreachable --lost-found | grep commit>
 ```
-## Cleaning Unreferenced Commits
+### Cleaning Unreferenced Commits
 - Ensure that unreferenced commits are deleted from the history, meaning there should be no logs for these deleted commits.
 ```
-<git fsck --unreachable> || <git reflog expire --expire=now --all>
-<git gc --prune=now>
+<git fsck --unreachable>
 <git log --oneline>
 <git reflog>
 ```
-## Author information
+### Author information
 - Add an author comment to the file and commit the changes.
 ```
 <git add hello.sh>
@@ -178,8 +179,9 @@ echo "Hello, $name"
 <git commit --amend --no-edit>
 <git show HEAD>
 ```
-### Move it
-## Moving hello.sh
+**This process rewrites the history of the last commit. If you’ve already pushed this commit to a remote repository, you’ll need to force push**
+## Move it
+### Moving hello.sh
 - Using Git commands, move the program hello.sh into a lib/ directory, and then commit the move.
 ```
 <mkdir lib>
@@ -193,8 +195,8 @@ echo "Hello, $name"
 <git commit -m "Add Makefile to run the hello.sh script">
 
 ```
-### blobs, trees and commits
-## Exploring .git/ Directory
+## blobs, trees and commits
+### Exploring .git/ Directory
 - Navigate to the .git/ directory in your project and examine its contents.You will have to explain the purpose of each subdirectory, including objects/, config, refs, and HEAD in the audit.
 ```
 <ls -la .git>
@@ -210,7 +212,7 @@ echo "Hello, $name"
 | index             | Staging area for changes to be committed.                                               |
 | packed-refs       | A file storing packed references for branches and tags, used to optimize storage.       |
 | description       | Repository description, often used in bare repositories.                                |
-## Latest Object Hash:
+### Latest Object Hash:
 - Find the latest object hash within the .git/objects/ directory using Git commands and print the type and content of this object using Git commands.
 ```
 <ls -R .git/objects/>
@@ -218,7 +220,7 @@ echo "Hello, $name"
 <git cat-file -t $(git log -1 --pretty=format:"%H")>
 <git cat-file -p $(git log -1 --pretty=format:"%H")>
 ```
-## Dumping Directory Tree:
+### Dumping Directory Tree:
 - Use Git commands to dump the directory tree referenced by this commit.
 ```
 <git rev-parse HEAD>
@@ -230,10 +232,10 @@ echo "Hello, $name"
 <git ls-tree HEAD:lib/>
 <git cat-file -p 84a3d9f6511bb898ddac3549ed14f3f779c9bcbe>
 ```
-### Branching
-## Create and Switch to New Branch:
-- Create a local branch named greet and switch to it.
-- In the lib directory, create a new file named greeter.sh and add the provided code to it. Commit these changes.
+## Branching
+### Create and Switch to New Branch:
+- Create a local branch named *greet* and switch to it.
+- In the lib directory, create a new file named *greeter.sh* and add the provided code to it. Commit these changes.
 - Update the lib/hello.sh file by adding the content below, stage and commit the changes.
 - Update the Makefile with the following comment and commit the changes.
 - Switch back to the main branch, compare and show the differences between the main and greet branches for Makefile, hello.sh, and greeter.sh files.
@@ -253,8 +255,8 @@ echo "Hello, $name"
 <git log --graph --oneline --all --decorate>
 
 ```
-### Conflicts, merging and rebasing
 ## Conflicts, merging and rebasing
+### Conflicts, merging and rebasing
 - Start by merging the changes from the main branch into the greet branch.
 - Switch to main branch and make the changes below to the hello.sh file, save and commit the changes.
 ```
@@ -265,40 +267,45 @@ echo "Hello, $name"
 <git commit -m "merge_2">
 <git log --graph --oneline --all --decorate>
 ```
-## Merging Main into Greet Branch (Conflict):
+### Merging Main into Greet Branch (Conflict):
 - Attempt to merge the main branch into greet. Bingooo! There you have it, a conflict.
 - Resolve the conflict (manually or using graphical merge tools), accept changes from main branch, then commit the conflict resolution.
 ```
 <git switch greet>
 <git merge master>
-<git log --oneline>
-<git reset --hard eb1195e>
+<git add <conflicted-file>>
+<git commit -m "Merge main into greet and resolve conflict">
+```
+### Rebasing Greet Branch:
+- Go back to the point before the initial merge between main and greet.
+- Rebase the greet branch on top of the latest changes in the main branch.
+```
 <git rebase master>
 optional
 <git rebase --continue>
 ```
-## Merging Greet into Main:
+### Merging Greet into Main:
 - Merge the changes from the greet branch into the main branch.
 ```
 <git switch master>
 <git merge greet>
 ```
-## Understanding Fast-Forwarding and Differences:
+### Understanding Fast-Forwarding and Differences:
 - Explain fast-forwarding and the difference between merging and rebasing.
 ```
 Fast-Forwarding:
 Definition: A fast-forward occurs when the branch being merged has no additional commits compared to the current branch. Git moves the branch pointer forward to the latest commit.
 Example: If greet is ahead of main and main hasn’t diverged, merging greet into main will result in a fast-forward merge.
 Difference Between Merging and Rebasing:
-| Aspect            |                                         Merging                           |    Rebasing                                                                   |
-|:-----------------:|:-------------------------------------------------------------------------:|:-----------------------------------------------------------------------------:|
-| History           | Creates a new merge commit, preserving the branching history.             | Rewrites history by replaying commits from one branch onto another.	        |
-| Use Case          | Useful when you want to retain a complete record of feature development.  | Ideal for cleaning up history before integrating changes into the mainline.   |
-| Conflict Handling | Conflicts are resolved at the time of merging.                            | Conflicts are resolved as each commit is replayed during the rebase process.  |
-| Commit Hashes     | Commit hashes remain unchanged.                                           | Commit hashes change because of rewritten history.                            |
+| Aspect            | Merging                                                                  | Rebasing                                                                     |
+|:-----------------:|:------------------------------------------------------------------------:|:----------------------------------------------------------------------------:|
+| History           | Creates a new merge commit, preserving the branching history.            | Rewrites history by replaying commits from one branch onto another.          |
+| Use Case          | Useful when you want to retain a complete record of feature development. | Ideal for cleaning up history before integrating changes into the mainline.  |
+| Conflict Handling | Conflicts are resolved at the time of merging.                           | Conflicts are resolved as each commit is replayed during the rebase process. |
+| Commit Hashes     | Commit hashes remain unchanged.                                          | Commit hashes change because of rewritten history.                           |
 
 ```
-### Local and remote repositories
+## Local and remote repositories
 - In the work/ directory, make a clone of the repository hello as cloned_hello. (Do not use copy command)
 ```
 <git clone ./hello cloned_hello>
@@ -324,6 +331,7 @@ Difference Between Merging and Rebasing:
 <cd ../hello>
 <git add README.md>
 <git commit -m "Update README.md with Hello World example">
+```
 - Inside the cloned repository (cloned_hello), fetch the changes from the remote repository and display the logs. Ensure that commits from the hello repository are included in the logs.
 ```
 <cd ../cloned_hello>
@@ -348,7 +356,7 @@ Difference Between Merging and Rebasing:
 
 -"What is the single git command equivalent to what you did before to bring changes from remote to local main branch?"
 
-### Bare repositories
+## Bare repositories
 - What is a bare repository and why is it needed?
 - Create a bare repository named hello.git from the existing hello repository.
 ```
