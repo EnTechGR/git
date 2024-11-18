@@ -1,4 +1,4 @@
-![Logo](github-mark-white.png)
+![Logo](/github-mark-white.png)
 https://platform.zone01.gr/git/mkouvara/git
 
 ## Setting Up Git
