@@ -1,4 +1,5 @@
-![Logo](./github-mark-white.png)https://platform.zone01.gr/git/mkouvara/git
+![Logo](github-mark-white.png)
+https://platform.zone01.gr/git/mkouvara/git
 
 ## Setting Up Git
 - Install Git on your local machine by following the instructions for your operating system on the official Git website.
